@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: little-notes
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NOTES_DB_PATH
+        value: /var/data/notes.db
+    disk:
+      name: notes-data
+      mountPath: /var/data
+      sizeGB: 1

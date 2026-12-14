@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5f0">
+    <title>Little Notes</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Little Notes home"><span class="brand-mark">n</span> little notes</a>
+        <button id="logout-button" class="button button-quiet hidden" type="button">Sign out</button>
+      </header>
+
+      <section id="auth-view" class="auth-layout">
+        <div class="intro">
+          <p class="eyebrow">A little space for your thoughts</p>
+          <h1>Make room<br>for <span>good ideas.</span></h1>
+          <p class="intro-copy">A simple, private place to save the things you don't want to forget.</p>
+          <div class="scribble" aria-hidden="true">your thoughts, gathered <span>✳</span></div>
+        </div>
+        <div class="auth-card">
+          <div class="auth-heading">
+            <p class="eyebrow">WELCOME IN</p>
+            <h2 id="auth-title">Good to see you.</h2>
+            <p id="auth-subtitle">Sign in to pick up where you left off.</p>
+          </div>
+          <div class="auth-tabs" role="tablist" aria-label="Account options">
+            <button id="login-tab" class="tab active" type="button" role="tab" aria-selected="true">Sign in</button>
+            <button id="register-tab" class="tab" type="button" role="tab" aria-selected="false">Create account</button>
+          </div>
+          <form id="auth-form">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" minlength="8" maxlength="128" required>
+            <p id="auth-error" class="form-error" role="alert"></p>
+            <button id="auth-submit" class="button button-primary button-wide" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="privacy-note"><span aria-hidden="true">◈</span> Your notes are saved to your account.</p>
+        </div>
+      </section>
+
+      <section id="notes-view" class="notes-view hidden">
+        <div class="notes-heading">
+          <div>
+            <p class="eyebrow">YOUR PERSONAL SPACE</p>
+            <h1>Your notes<span class="heading-dot">.</span></h1>
+            <p id="welcome-message" class="subheading"></p>
+          </div>
+          <span class="notes-stamp" aria-hidden="true">✳</span>
+        </div>
+        <div class="notes-layout">
+          <form id="note-form" class="note-editor">
+            <p id="editor-label" class="eyebrow">A NEW THOUGHT</p>
+            <label class="sr-only" for="note-title">Note title</label>
+            <input id="note-title" class="note-title-input" type="text" maxlength="120" placeholder="Give it a title..." required>
+            <label class="sr-only" for="note-content">Note content</label>
+            <textarea id="note-content" maxlength="20000" placeholder="What's on your mind?"></textarea>
+            <p id="note-error" class="form-error" role="alert"></p>
+            <div class="editor-actions">
+              <button id="cancel-edit" class="button button-quiet hidden" type="button">Cancel</button>
+              <button id="save-note" class="button button-primary" type="submit">Save note <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+          <div class="notes-column">
+            <div class="list-heading"><h2>All notes</h2><span id="note-count" class="note-count">0 NOTES</span></div>
+            <div id="notes-list" class="notes-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+      <footer class="footer">A quieter place to keep your thoughts <span>✳</span></footer>
+    </main>
+  </body>
+</html>
